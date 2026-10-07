@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="CourseWork_Translator/CourseWork_Translator.vcxproj" Id="65f44e82-730f-4d13-b823-f674271b8786" />
+</Solution>
