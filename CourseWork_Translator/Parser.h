@@ -44,13 +44,13 @@ enum class GrammarSymbol
     VARIABLE_LIST,
     VARIABLE_LIST_TAIL,
     COMPUTATIONS,
-    STATEMENT_LIST,
-    STATEMENT_LIST_TAIL,
-    STATEMENT,
+    OPERATOR_LIST,
+    OPERATOR_LIST_TAIL,
+    OPERATOR,
     ASSIGNMENT,
-    READ_STATEMENT,
-    WRITE_STATEMENT,
-    LOOP_STATEMENT,
+    READ_OPEARATOR,
+    WRITE_OPERATOR,
+    LOOP_OPERATOR,
     EXPRESSION,
     SUBEXPRESSION,
     SUBEXPRESSION_TAIL,
@@ -74,6 +74,8 @@ private:
 
     const IdentTable& identTable;
     const ConstTable& constTable;
+
+    std::vector<int> rules;
 
 public:
     /**
@@ -105,4 +107,25 @@ private:
      * @param message Текст ошибки
      */
     void syntaxError(const std::string& message) const;
+};
+
+/*
+* @brief 
+*/
+class SyntaxError : std::exception {
+public:
+    std::string message;
+    SyntaxError(Token token);
+};
+
+class UndeclaredVariableError : std::exception {
+public:
+    std::string message;
+    UndeclaredVariableError(Token token);
+};
+
+class NotInitializedVariableError : std::exception {
+public:
+    std::string message;
+    NotInitializedVariableError(Token token);
 };
