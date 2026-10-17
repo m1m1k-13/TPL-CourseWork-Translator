@@ -100,7 +100,7 @@ private:
      * @brief Выполняет печать правил
      * @param output Поток вывода правил
      */
-    static void writeRules(std::ostream& output);
+    void writeRules(std::ostream& output);
 
     /**
      * @brief Выводит синтаксическую ошибку
@@ -112,20 +112,23 @@ private:
 /*
 * @brief 
 */
-class SyntaxError : std::exception {
+class SyntaxError : public std::exception {
 public:
     std::string message;
     SyntaxError(Token token);
+    const char* what() const noexcept override;
 };
 
-class UndeclaredVariableError : std::exception {
+class UndeclaredVariableError : public std::exception {
 public:
     std::string message;
     UndeclaredVariableError(Token token);
+    const char* what() const noexcept override;
 };
 
-class NotInitializedVariableError : std::exception {
+class NotInitializedVariableError : public std::exception {
 public:
     std::string message;
     NotInitializedVariableError(Token token);
+    const char* what() const noexcept override;
 };

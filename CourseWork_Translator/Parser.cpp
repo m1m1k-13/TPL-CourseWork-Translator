@@ -89,12 +89,16 @@ void Parser::parse()
 			stack.pop();
 			rules.push_back(11);
 			break;
-		//case: //δ(S0, буква, <Идент>) = (S0, <Идент’>)
-		//	rule12
-		//	break;
-		//case: //δ(S0, цифра, <Конст>) = (S0, <Конст’>)
-		//	rule13
-		//	break;
+		case 1110://δ(S0, буква, <Идент>) = (S0, <Идент’>)
+			token_reader++;
+			stack.push(GrammarSymbol::IDENTIFIER_TAIL);
+			rules.push_back(12);
+			break;
+		case 1211://δ(S0, цифра, <Конст>) = (S0, <Конст’>)
+			token_reader++;
+			stack.push(GrammarSymbol::CONSTANT_TAIL);
+			rules.push_back(13);
+			break;
 		
 		//ГРУППА 2
 		case 121: //δ*(S0, VAR, <Программа>) = (S0, <Описание  вычислений><Объявление  переменных>)
@@ -102,12 +106,16 @@ void Parser::parse()
 			stack.push(GrammarSymbol::VARIABLE_DECLARATION);
 			rules.push_back(14);
 			break;
-		//case: //δ*(S0, буква, <Список переменных>) = (S0, <Список переменных’><Идент>)
-		//	rule15
-		//	break;
-		//case: //δ*(S0, буква, <Список операторов>) = (S0, <Список операторов’>;<Оператор>)
-		//	rule16
-		//	break;
+		case 1123: //δ*(S0, буква, <Список переменных>) = (S0, <Список переменных’><Идент>)
+			stack.push(GrammarSymbol::VARIABLE_LIST_TAIL);
+			stack.push(GrammarSymbol::IDENT);
+			rules.push_back(15);
+			break;
+		case 1126: //δ*(S0, буква, <Список операторов>) = (S0, <Список операторов’>;<Оператор>)
+			stack.push(GrammarSymbol::OPERATOR_LIST_TAIL);
+			stack.push(GrammarSymbol::OPERATOR);
+			rules.push_back(16);
+			break;
 		case 526: //δ*(S0, READ, <Список операторов>) = (S0, <Список операторов’>;<Оператор>)
 			stack.push(GrammarSymbol::OPERATOR_LIST_TAIL);
 			stack.push(GrammarSymbol::OPERATOR);
@@ -123,9 +131,10 @@ void Parser::parse()
 			stack.push(GrammarSymbol::OPERATOR);
 			rules.push_back(19);
 			break;
-		//case: //δ*(S0, буква, <Список операторов’>) = (S0, <Список операторов>)
-		//	rule20
-		//	break;
+		case 1127: //δ*(S0, буква, <Список операторов’>) = (S0, <Список операторов>)
+			stack.push(GrammarSymbol::OPERATOR_LIST);
+			rules.push_back(20);
+			break;
 		case 527: //δ*(S0, READ, <Список операторов’>) = (S0, <Список операторов>)
 			stack.push(GrammarSymbol::OPERATOR_LIST);
 			rules.push_back(21);
@@ -138,9 +147,10 @@ void Parser::parse()
 			stack.push(GrammarSymbol::OPERATOR_LIST);
 			rules.push_back(23);
 			break;
-		//case: //δ*(S0, буква, <Оператор>) = (S0, <Присваивание>)
-		//	rule24
-		//	break;
+		case 1128: //δ*(S0, буква, <Оператор>) = (S0, <Присваивание>)
+			stack.push(GrammarSymbol::ASSIGNMENT);
+			rules.push_back(24);
+			break;
 		case 528: //δ*(S0, READ, <Оператор>) = (S0, <Оператор чтения>)
 			stack.push(GrammarSymbol::READ_OPEARATOR);
 			rules.push_back(25);
@@ -153,9 +163,12 @@ void Parser::parse()
 			stack.push(GrammarSymbol::LOOP_OPERATOR);
 			rules.push_back(27);
 			break;
-		//case: //δ*(S0, буква, <Присваивание>) = (S0, <Выражение> = <Идент>)
-		//	rule28
-		//	break;
+		case 1129: //δ*(S0, буква, <Присваивание>) = (S0, <Выражение> = <Идент>)
+			stack.push(GrammarSymbol::EXPRESSION);
+			stack.push(GrammarSymbol::ASSIGN);
+			stack.push(GrammarSymbol::IDENT);
+			rules.push_back(28);
+			break;
 		case 4533: //δ*(S0, -, <Выражение>) = (S0, <Подвыражение><Ун.оп.>)
 			stack.push(GrammarSymbol::SUBEXPRESSION);
 			stack.push(GrammarSymbol::UNARY_OPERATOR);
@@ -165,18 +178,24 @@ void Parser::parse()
 			stack.push(GrammarSymbol::SUBEXPRESSION);
 			rules.push_back(30);
 			break;
-		//case: //δ*(S0, буква, <Выражение>) = (S0, <Подвыражение>)
-		//	rule31
-		//	break;
-		//case: //δ*(S0, цифра, <Выражение>) = (S0, <Подвыражение>)
-		//	rule32
-		//	break;
-		//case: //δ*(S0, буква, <Подвыражение>) = (S0, <Подвыражение’><Операнд>)
-		//	rule33
-		//	break;
-		//case: //δ*(S0, цифра, <Подвыражение>) = (S0, <Подвыражение’><Операнд>)
-		//	rule34
-		//	break;
+		case 1133: //δ*(S0, буква, <Выражение>) = (S0, <Подвыражение>)
+			stack.push(GrammarSymbol::SUBEXPRESSION);
+			rules.push_back(31);
+			break;
+		case 1233: //δ*(S0, цифра, <Выражение>) = (S0, <Подвыражение>)
+			stack.push(GrammarSymbol::SUBEXPRESSION);
+			rules.push_back(32);
+			break;
+		case 1134: //δ*(S0, буква, <Подвыражение>) = (S0, <Подвыражение’><Операнд>)
+			stack.push(GrammarSymbol::SUBEXPRESSION_TAIL);
+			stack.push(GrammarSymbol::OPERAND);
+			rules.push_back(33);
+			break;
+		case 1234: //δ*(S0, цифра, <Подвыражение>) = (S0, <Подвыражение’><Операнд>)
+			stack.push(GrammarSymbol::SUBEXPRESSION_TAIL);
+			stack.push(GrammarSymbol::OPERAND);
+			rules.push_back(34);
+			break;
 		case 4335: //δ*(S0, +, <Подвыражение’>) = (S0, <Подвыражение>, <Бин.оп.>)
 			stack.push(GrammarSymbol::SUBEXPRESSION);
 			stack.push(GrammarSymbol::BINARY_OPERATOR);
@@ -192,18 +211,22 @@ void Parser::parse()
 			stack.push(GrammarSymbol::BINARY_OPERATOR);
 			rules.push_back(37);
 			break;
-		//case: //δ*(S0, буква, <Операнд>) = (S0, <Идент>)
-		//	rule38
-		//	break;
-		//case: //δ*(S0, цифра, <Операнд>) = (S0, <Конст>)
-		//	rule39
-		//	break;
-		//case: //δ*(S0, буква, <Идент’>) = (S0, <Идент>)
-		//	rule40
-		//	break;
-		//case: //δ*(S0, цифра, <Конст’>) = (S0, <Конст>)
-		//	rule41
-		//	break;
+		case 1138: //δ*(S0, буква, <Операнд>) = (S0, <Идент>)
+			stack.push(GrammarSymbol::IDENT);
+			rules.push_back(38);
+			break;
+		case 1238: //δ*(S0, цифра, <Операнд>) = (S0, <Конст>)
+			stack.push(GrammarSymbol::CONST);
+			rules.push_back(39);
+			break;
+		case 1140: //δ*(S0, буква, <Идент’>) = (S0, <Идент>)
+			stack.push(GrammarSymbol::IDENT);
+			rules.push_back(40);
+			break;
+		case 1242: //δ*(S0, цифра, <Конст’>) = (S0, <Конст>)
+			stack.push(GrammarSymbol::CONST);
+			rules.push_back(41);
+			break;
 		
 		//ГРУППА 3
 		case 5824: //δ*(S0, :, <Список переменных’>) = (S0, e)
@@ -370,25 +393,41 @@ void Parser::parse(std::ostream& output)
 
 void Parser::syntaxError(const std::string& message) const
 {
-
+	
 }
 
 void Parser::writeRules(std::ostream& output)
 {
-
+	if (rules.empty()) {
+		output << "Правила не были определены.\n";
+		return;
+	}
+	output << "Правила:";
+	for (int i = 0; i < rules.size(); i++) { output << " " << rules[i]; }
+	output << '\n';
 }
 
-SyntaxError::SyntaxError(Token token)
-{
-	this->message = "СИНТАКСИЧЕСКАЯ ОШИБКА! Неожиданный токен на позиции "+token.pos.first+','+token.pos.second;
+SyntaxError::SyntaxError(Token token) {
+	this->message = "СИНТАКСИЧЕСКАЯ ОШИБКА! Неожиданный токен на позиции "+std::to_string(token.pos.first)+','+std::to_string(token.pos.second);
+}
+
+const char* SyntaxError::what() const noexcept {
+	return message.c_str();
 }
 
 UndeclaredVariableError::UndeclaredVariableError(Token token)
 {
-	this->message = "ОШИБКА! Необъявленная переменная на позиции " + token.pos.first + ',' + token.pos.second;
+	this->message = "ОШИБКА! Необъявленная переменная на позиции " + std::to_string(token.pos.first) + ',' + std::to_string(token.pos.second);
 }
 
-NotInitializedVariableError::NotInitializedVariableError(Token token)
-{
-	this->message = "ОШИБКА! Неинициализированная переменная на позиции " + token.pos.first + ',' + token.pos.second;
+const char* UndeclaredVariableError::what() const noexcept {
+	return message.c_str();
+}
+
+NotInitializedVariableError::NotInitializedVariableError(Token token) {
+	this->message = "ОШИБКА! Неинициализированная переменная на позиции " + std::to_string(token.pos.first) + ',' + std::to_string(token.pos.second);
+}
+
+const char* NotInitializedVariableError::what() const noexcept {
+	return message.c_str();
 }
