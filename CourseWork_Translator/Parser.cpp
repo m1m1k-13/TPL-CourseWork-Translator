@@ -112,7 +112,7 @@ void Parser::parse()
 			rules.push_back(16);
 			break;
 		case 1126: //δ*(S0, IDENT, <Список операторов>) = (S0, <Список операторов’>;<Оператор>)
-			stack.push(GrammarSymbol::VARIABLE_LIST_TAIL);
+			stack.push(GrammarSymbol::OPERATOR_LIST_TAIL);
 			stack.push(GrammarSymbol::SEMICOLON);
 			stack.push(GrammarSymbol::OPERATOR);
 			rules.push_back(17);
@@ -277,9 +277,13 @@ void Parser::parse()
 			token_reader++;
 			rules.push_back(55);
 			break;
+		case 1110: //δ(S0, IDENT, IDENT) = (S0, e)
+			token_reader++;
+			rules.push_back(56);
+			break;
 		//ГРУППА 5
 		case -101: //δ(S0, e, h0) = (S1, e)
-			rules.push_back(56);
+			rules.push_back(57);
 			break;
 		default:
 			throw SyntaxError(tokens[token_reader]);
@@ -310,8 +314,8 @@ void Parser::writeRules(std::ostream& output)
 		output << "Правила не были определены.\n";
 		return;
 	}
-	output << "Правила:";
-	for (int i = 0; i < rules.size(); i++) { output << " " << rules[i]; }
+	output << "Правила: " << rules[0];
+	for (int i = 1; i < rules.size(); i++) { output << " -> " << rules[i]; }
 	output << '\n';
 }
 
