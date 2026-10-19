@@ -44,13 +44,13 @@ enum class GrammarSymbol
     VARIABLE_LIST,
     VARIABLE_LIST_TAIL,
     COMPUTATIONS,
-    STATEMENT_LIST,
-    STATEMENT_LIST_TAIL,
-    STATEMENT,
+    OPERATOR_LIST,
+    OPERATOR_LIST_TAIL,
+    OPERATOR,
     ASSIGNMENT,
-    READ_STATEMENT,
-    WRITE_STATEMENT,
-    LOOP_STATEMENT,
+    READ_OPEARATOR,
+    WRITE_OPERATOR,
+    LOOP_OPERATOR,
     EXPRESSION,
     SUBEXPRESSION,
     SUBEXPRESSION_TAIL,
@@ -75,6 +75,8 @@ private:
     const IdentTable& identTable;
     const ConstTable& constTable;
 
+    std::vector<int> rules;
+
 public:
     /**
      * @brief Конструктор синтаксического анализатора
@@ -98,11 +100,35 @@ private:
      * @brief Выполняет печать правил
      * @param output Поток вывода правил
      */
-    static void writeRules(std::ostream& output);
+    void writeRules(std::ostream& output);
 
     /**
      * @brief Выводит синтаксическую ошибку
      * @param message Текст ошибки
      */
     void syntaxError(const std::string& message) const;
+};
+
+/*
+* @brief 
+*/
+class SyntaxError : public std::exception {
+public:
+    std::string message;
+    SyntaxError(Token token);
+    const char* what() const noexcept override;
+};
+
+class UndeclaredVariableError : public std::exception {
+public:
+    std::string message;
+    UndeclaredVariableError(Token token);
+    const char* what() const noexcept override;
+};
+
+class NotInitializedVariableError : public std::exception {
+public:
+    std::string message;
+    NotInitializedVariableError(Token token);
+    const char* what() const noexcept override;
 };
