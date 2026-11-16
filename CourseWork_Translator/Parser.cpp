@@ -327,15 +327,6 @@ const char* SyntaxError::what() const noexcept {
 	return message.c_str();
 }
 
-UndeclaredVariableError::UndeclaredVariableError(Token token)
-{
-	this->message = "ОШИБКА! Необъявленная переменная на позиции " + std::to_string(token.pos.first) + ',' + std::to_string(token.pos.second);
-}
-
-const char* UndeclaredVariableError::what() const noexcept {
-	return message.c_str();
-}
-
 NotInitializedVariableError::NotInitializedVariableError(Token token) {
 	this->message = "ОШИБКА! Неинициализированная переменная на позиции " + std::to_string(token.pos.first) + ',' + std::to_string(token.pos.second);
 }

@@ -119,13 +119,6 @@ public:
     const char* what() const noexcept override;
 };
 
-class UndeclaredVariableError : public std::exception {
-public:
-    std::string message;
-    UndeclaredVariableError(Token token);
-    const char* what() const noexcept override;
-};
-
 class NotInitializedVariableError : public std::exception {
 public:
     std::string message;
