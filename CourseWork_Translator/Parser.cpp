@@ -156,7 +156,7 @@ void Parser::parse()
 			rules.push_back(25);
 			break;
 		case 528: //δ*(S0, READ, <Оператор>) = (S0, <Оператор чтения>)
-			stack.push(GrammarSymbol::READ_OPEARATOR);
+			stack.push(GrammarSymbol::READ_OPERATOR);
 			rules.push_back(26);
 			break;
 		case 628: //δ*(S0, WRITE, <Оператор>) = (S0, <Оператор вывода>)
