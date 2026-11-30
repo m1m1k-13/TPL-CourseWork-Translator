@@ -10,6 +10,7 @@
 #include "InputFile.h"
 #include "Lexer.h"
 #include "Parser.h"
+#include "AST.h"
 
 int main(int argc, char* argv[])
 {
@@ -29,8 +30,16 @@ int main(int argc, char* argv[])
 
         std::cout << "--- СИНТАКСИЧЕСКИЙ АНАЛИЗ ---" << std::endl;
         Parser parser(tokens, lexer.getIdentTable(), lexer.getConstTable());
-        parser.parse(std::cout);
+        auto rules = parser.parse(std::cout);
 
+        std::cout << std::endl;
+
+        std::cout << "--- ПОСТРОЕНИЕ AST И ЗАПУСК ---" << std::endl;
+        AstBuilder ast(tokens, lexer.getIdentTable(), lexer.getConstTable(), rules);
+        ast.buildAst();
+        ast.run();
+
+        std::cout << "\nДо свидания! Не поминайте лихом!\n";
     }
     catch (const std::exception& e)
     {

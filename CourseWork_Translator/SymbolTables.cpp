@@ -48,6 +48,14 @@ const std::string ConstTable::getByIndex(int index) const
 	return consts[index];
 }
 
+const int ConstTable::getIntByIndex(int index) const
+{
+	if (index < 0 || index >= consts.size())
+		throw std::out_of_range("Constant index out of range");
+
+	return std::stoi(consts[index]);
+}
+
 const std::vector<std::string>& ConstTable::getAll() const
 {
 	return consts;

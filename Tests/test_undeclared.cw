@@ -1,0 +1,5 @@
+VAR a,b,c : INTEGER;
+
+BEGIN
+x=5;
+END

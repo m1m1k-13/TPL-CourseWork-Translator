@@ -7,7 +7,7 @@ Parser::Parser(const std::vector<Token>& tokens, const IdentTable& idents, const
 	stack.push(GrammarSymbol::PROGRAM);
 }
 
-void Parser::parse()
+std::vector<int> Parser::parse()
 {
 	rules = std::vector<int>();
 	int token_reader = 0;
@@ -289,9 +289,10 @@ void Parser::parse()
 			throw SyntaxError(tokens[token_reader]);
 		}
 	}
+	return rules;
 }
 
-void Parser::parse(std::ostream& output)
+std::vector<int> Parser::parse(std::ostream& output)
 {
 	try {
 		parse();
@@ -301,6 +302,8 @@ void Parser::parse(std::ostream& output)
 		std::cerr << e.what() << std::endl;
 	}
 	writeRules(output);
+	return rules;
+	
 }
 
 void Parser::syntaxError(const std::string& message) const
@@ -324,13 +327,5 @@ SyntaxError::SyntaxError(Token token) {
 }
 
 const char* SyntaxError::what() const noexcept {
-	return message.c_str();
-}
-
-NotInitializedVariableError::NotInitializedVariableError(Token token) {
-	this->message = "ОШИБКА! Неинициализированная переменная на позиции " + std::to_string(token.pos.first) + ',' + std::to_string(token.pos.second);
-}
-
-const char* NotInitializedVariableError::what() const noexcept {
 	return message.c_str();
 }

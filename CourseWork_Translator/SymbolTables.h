@@ -87,6 +87,8 @@ public:
      */
     const std::string getByIndex(int index) const override;
 
+    const int getIntByIndex(int index) const;
+
     /**
      * @brief Возвращает все константы таблицы
      * @return Константная ссылка на вектор констант

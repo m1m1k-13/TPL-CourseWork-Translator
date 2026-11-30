@@ -1,0 +1,5 @@
+VAR a : INTEGER;
+
+BEGIN
+WRITE(a);
+END
