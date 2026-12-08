@@ -1,4 +1,4 @@
-#include "InputFile.h"
+﻿#include "InputFile.h"
 
 #include <stdexcept>
 
@@ -14,7 +14,7 @@ InputFile::InputFile(int argc, char* argv[])
     file.open(filePath);
 
     if (!file.is_open())
-        throw std::runtime_error("Failed to open file: " + filePath);
+        throw std::runtime_error("Не удалось открыть файл: " + filePath);
 }
 
 std::istream& InputFile::stream()

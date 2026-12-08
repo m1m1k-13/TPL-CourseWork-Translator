@@ -317,13 +317,13 @@ void Parser::writeRules(std::ostream& output)
 		output << "Правила не были определены.\n";
 		return;
 	}
-	output << "Правила: " << rules[0];
+	output << "Правила: [" << rules[0];
 	for (int i = 1; i < rules.size(); i++) { output << " -> " << rules[i]; }
-	output << '\n';
+	output << "]" << '\n';
 }
 
 SyntaxError::SyntaxError(Token token) {
-	this->message = "СИНТАКСИЧЕСКАЯ ОШИБКА! Неожиданный токен на позиции "+std::to_string(token.pos.first)+','+std::to_string(token.pos.second);
+	this->message = "СИНТАКСИЧЕСКАЯ ОШИБКА! Неожиданный токен на позиции "+std::to_string(token.pos.first)+'.'+std::to_string(token.pos.second);
 }
 
 const char* SyntaxError::what() const noexcept {

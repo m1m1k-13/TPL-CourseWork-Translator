@@ -1,5 +1,4 @@
-﻿// CourseWork_Translator.cpp:
-// Курсовая работа по по дисциплине
+﻿// Курсовая работа по дисциплине
 // «Теория языков программирования и методы трансляции»
 // Тема: Разработка транслятора
 // Выполнили ст. гр. 24ВП2: Аникин А., Ковалев И.
@@ -20,7 +19,7 @@ int main(int argc, char* argv[])
     {
         InputFile input(argc, argv);
 
-        std::cout << "ФАЙЛ ПРОГРАММОЧКИ: " << input.path() << "\n\n";
+        std::cout << "ФАЙЛ ПРОГРАММЫ: " << input.path() << "\n\n";
 
         std::cout << "--- ЛЕКСИЧЕСКИЙ АНАЛИЗ ---" << std::endl;
         Lexer lexer(input.stream());
@@ -34,7 +33,7 @@ int main(int argc, char* argv[])
 
         std::cout << std::endl;
 
-        std::cout << "--- ПОСТРОЕНИЕ AST И ЗАПУСК ---" << std::endl;
+        std::cout << "--- ИНТЕРПРЕТАЦИЯ И ЗАПУСК ---" << std::endl;
         AstBuilder ast(tokens, lexer.getIdentTable(), lexer.getConstTable(), rules);
         ast.buildAst();
         ast.run();
