@@ -1,21 +1,14 @@
-VAR a,b,c,i,sum,temp : INTEGER;
+VAR a,b,i,temp,sum : INTEGER;
 
 BEGIN
-READ(a,b,c);
+    READ(a,b);
 
-sum = a+b*c;
+    temp = -(a+b*3);
+    WRITE(temp);
 
-temp = -(a+b);
-
-WRITE(sum,temp);
-
-FOR i = 1 TO 10 DO
-temp = temp+i;
-sum = sum-temp*2;
-WRITE(sum,temp);
-END_FOR;
-
-c = (a+b)*(temp-3);
-
-WRITE(a,b,c,sum,temp,i);
+    sum = 0;
+    FOR i = 1 TO 11 DO
+        sum = sum+i;
+        WRITE(i,sum);
+    END_FOR;
 END

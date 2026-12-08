@@ -1,0 +1,3 @@
+VAR a: INTEGER;
+BEGIN
+END
