@@ -1,5 +1,6 @@
 ﻿#include "AST.h"
 #include <iostream>
+#include <regex>
 
 int Const::eval(Context&)
 {
@@ -34,7 +35,11 @@ int Read::eval(Context& ctx)
 {
 	for (auto ident : idents) {
 		std::cout << ident << " = ";
-		std::cin >> ctx.varMap[ident];
+		std::string input;
+		std::cin >> input;
+		if (!std::regex_match(input, std::regex("^-?[0-9]+$")))
+			throw std::invalid_argument("Ошибка! Введенное значение переменной не соответствует типу INTEGER");
+		ctx.varMap[ident] = std::stoi(input);
 	}
 	return 0;
 }
